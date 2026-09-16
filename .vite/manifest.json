@@ -1,6 +1,6 @@
 {
   "../personal-site/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-DDHfhdv_.js",
+    "file": "_next/static/chunks/layout-segment-context-TgJhP0Rx.js",
     "name": "layout-segment-context",
     "src": "../personal-site/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -36,7 +36,7 @@
     ]
   },
   "app/media/page.tsx": {
-    "file": "_next/static/chunks/page-KgZ3LHzN.js",
+    "file": "_next/static/chunks/page-BKH5knTW.js",
     "name": "page",
     "src": "app/media/page.tsx",
     "isDynamicEntry": true,
@@ -121,7 +121,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-BHCRvw_h.js",
+    "file": "_next/static/chunks/index-CaUF2Uq5.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
