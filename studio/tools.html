@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3f8">
+  <meta name="description" content="夏天的 AI 工具库：个人日常实践与悟小空积累，涵盖封面、剪辑、写作、资料整理和业务工作。按具体用途查看输入与结果。">
+  <title>夏天的 AI 工具库 · Summer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <script src="tools.js?v=20261030-route-refined" defer></script>
+</head>
+<body class="tools-page">
+  <a class="skip" href="#main">跳到工具目录</a>
+  <div class="opening header-opening">
+    <header class="header wrap">
+      <a class="brand" href="index.html" aria-label="夏天，返回首页"><img class="brand-logo" src="assets/lyx-open-loop.png" width="88" height="34" alt=""></a>
+      <button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      <nav id="nav" aria-label="主导航"><a href="index.html#about">关于我</a><a href="index.html#services">能帮你什么</a><a href="index.html#work">我的作品</a><a href="tools.html" aria-current="page">工具库</a><a href="index.html#gift">免费测评</a><a class="nav-contact" href="index.html#contact">联系我 <span aria-hidden="true">↗</span></a></nav>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="catalog-hero"><div class="wrap">
+      <a class="catalog-back" href="index.html">← 回到夏天的工作室</a>
+      <div class="catalog-hero-row"><div><p class="eyebrow">夏天的 AI 工具库</p><h1>你现在，<br>最想解决什么问题？</h1></div><div class="catalog-hero-copy"><p>这里收录个人日常实践与悟小空积累的工具。想做封面、剪视频、整理资料，或梳理业务？先看需要提供什么、能得到什么，再联系我了解使用。</p><div class="catalog-types-note"><span data-description-type="skill"><b>专项工具</b> 处理一类具体任务</span><span data-description-type="agent" hidden><b>业务助手</b> 协助处理任务</span><span data-description-type="workflow"><b>组合流程</b> 把几项任务连起来</span></div></div></div>
+      <div class="catalog-scope"><span class="catalog-edition"><i aria-hidden="true"></i>作品目录</span><p>使用效果仍需逐项验证。部分工具来自第三方，部分需要配套软件与设置；用途示例用于说明场景，不代表已验证成果。</p></div>
+    </div></section>
+
+    <section class="wrap catalog-section" aria-label="浏览工具目录">
+      <div class="audience-selector" role="group" aria-label="选择要浏览的记录"><button type="button" data-audience="client" aria-pressed="true"><span>业务工具</span><b id="client-count">—</b></button><button type="button" data-audience="research" aria-pressed="false"><span>研发记录</span><b id="research-count">—</b></button><button type="button" data-audience="all" aria-pressed="false"><span>全部记录</span><b id="all-count">—</b></button></div>
+      <p class="audience-description" id="audience-description">先看能帮助梳理具体业务问题的工具。后台协作步骤和旧版尝试，放在研发记录里。</p>
+      <div class="catalog-search-row"><div class="catalog-search"><label for="tool-search">想先解决什么问题？</label><div class="search-field"><span aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="搜索工具名、问题，或你想得到的结果" autocomplete="off" spellcheck="false" aria-describedby="search-help"></div><p id="search-help">当前搜索业务工具。查找旧名称或后台步骤，请切换「全部记录」。</p></div><div class="catalog-total"><strong id="catalog-total">—</strong><span id="catalog-total-label">件业务工具</span></div></div>
+      <div class="catalog-filters"><div class="filter-row"><span class="filter-label" id="category-label">按你要做的事</span><div class="filter-options category-options" id="category-filters" role="group" aria-labelledby="category-label"><button type="button" class="filter-button" data-category="all" aria-pressed="true">全部场景</button></div></div><div class="filter-row"><span class="filter-label" id="type-label">按工具类型</span><div class="filter-options" id="type-filters" role="group" aria-labelledby="type-label"><button type="button" class="filter-button" data-type="all" aria-pressed="true">全部类型</button><button type="button" class="filter-button" data-type="skill" aria-pressed="false">专项工具</button><button type="button" class="filter-button" data-type="agent" aria-pressed="false" hidden>业务助手</button><button type="button" class="filter-button" data-type="workflow" aria-pressed="false">组合流程</button></div></div></div>
+      <div class="results-heading"><div><h2 id="results-title">业务工具</h2><p id="category-description">按你当前的业务阶段，找一件值得继续了解的工具。</p></div><div class="results-meta"><p id="result-count" role="status" aria-live="polite">正在读取目录…</p><button type="button" class="clear-filters" id="clear-filters" hidden>清除筛选 ×</button></div></div>
+      <div class="catalog-message" id="catalog-loading"><span class="loading-mark" aria-hidden="true">✳</span><p>正在打开工具库…</p></div>
+      <div class="catalog-message" id="catalog-error" hidden><h3>目录暂时没有加载成功。</h3><p>请检查网络后重试，或先回到工作室联系夏天。</p><button type="button" class="button primary" id="retry-load">重新加载</button></div>
+      <div class="catalog-message" id="catalog-empty" hidden><span class="empty-mark" aria-hidden="true">⌕</span><h3>暂时没有找到匹配的工具。</h3><p>试试更短的关键词，或切换全部记录查找旧名称和后台步骤。</p><div class="empty-actions"><button type="button" class="button primary" id="search-all">在全部记录中查找</button><button type="button" class="button outline" id="clear-empty">清除筛选</button></div></div>
+      <div class="tool-grid" id="tool-grid" aria-label="工具列表"></div>
+      <div class="catalog-pagination" id="catalog-pagination" hidden><button type="button" class="button outline" id="load-more">继续查看 <span aria-hidden="true">↓</span></button><p id="shown-count"></p></div>
+      <noscript><div class="catalog-message"><h3>请开启浏览器 JavaScript 查看工具目录。</h3><p>也可以<a href="index.html#contact">直接联系夏天</a>，说说你想了解的工具。</p></div></noscript>
+    </section>
+
+    <section class="catalog-end"><div class="wrap"><span class="catalog-end-sun" aria-hidden="true">✳</span><div><h2>先说你的问题，再一起选工具。</h2><p>还没想好选哪一件？告诉我你正在做什么、卡在哪里，我们从问题开始聊。</p></div><a class="button primary" href="index.html#contact">和夏天聊聊 <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="wrap footer catalog-footer"><a class="brand" href="index.html"><img class="brand-logo" src="assets/lyx-open-loop.png" width="88" height="34" alt=""><strong>夏天</strong><span class="brand-en">Summer</span></a><p>© 2026 夏天 · 持续实践，认真分享。</p><a href="index.html#gift">领取免费商业测评 <span aria-hidden="true">↗</span></a><a href="#main" aria-label="回到目录顶部">↑</a></footer>
+
+  <dialog id="tool-detail" class="tool-detail" aria-labelledby="tool-detail-title" aria-describedby="tool-detail-summary"><button type="button" class="dialog-close" id="close-detail" aria-label="关闭工具详情">×</button><p class="detail-meta" id="tool-detail-meta"></p><h2 id="tool-detail-title" tabindex="-1"></h2><p id="tool-detail-summary"></p><p class="detail-notice" id="tool-detail-notice"></p><div id="tool-detail-body"></div><div class="detail-contact" id="tool-detail-contact"><p>先说说你要做的事，再确认需要哪些材料和软件。</p><button type="button" class="button primary" id="detail-contact-button">联系夏天，了解这个工具 <span aria-hidden="true">↗</span></button></div><div id="tool-detail-extra"></div></dialog>
+  <dialog id="tool-wechat" class="tool-wechat" aria-labelledby="tool-wechat-title" aria-describedby="tool-wechat-note"><button type="button" class="dialog-close" id="close-tool-wechat" aria-label="关闭微信联系窗口">×</button><p class="eyebrow">带着感兴趣的工具，来聊聊</p><h2 id="tool-wechat-title">微信联系夏天</h2><p id="tool-wechat-note"></p><img class="wechat-qr" src="assets/wechat-qr.jpg" width="700" height="700" alt="夏天的微信二维码，可使用微信扫码添加"><div class="wechat-copy"><code>ganenlyx</code><button type="button" class="button primary" id="copy-tool-wechat">复制微信号</button></div><p class="copy-status" id="tool-copy-status" role="status" aria-live="polite"></p></dialog>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>夏天 · 网站排版工作台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="editor.css">
+  <script src="layout-model.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" target="_blank" rel="noopener" class="identity" aria-label="打开当前网站"><img src="assets/lyx-open-loop.png" alt="LYX"><span>排版工作台<small>夏天的个人网站</small></span></a>
+    <div class="top-actions">
+      <div class="history"><button id="undo" title="撤销 · ⌘/Ctrl Z" disabled>↶ <span>撤销</span></button><button id="redo" title="重做 · ⌘/Ctrl Shift Z" disabled>↷ <span>重做</span></button></div>
+      <button id="preview" aria-pressed="false">预览效果</button>
+      <button id="save" class="primary">保存到本机</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="canvas-area" aria-label="网站画布">
+      <div class="canvas-toolbar">
+        <div class="segmented" role="group" aria-label="选择要调整的布局"><button data-device="desktop" aria-pressed="true">电脑</button><button data-device="mobile" aria-pressed="false">手机</button></div>
+        <span id="canvas-size">1280 px</span>
+        <label class="zoom-label">缩放 <select id="zoom" aria-label="画布缩放"><option value="fit">适应窗口</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></label>
+      </div>
+      <div id="canvas-scroll" class="canvas-scroll">
+        <div class="paper" id="paper"><iframe id="page-frame" src="index.html" title="可编辑的网站首页"></iframe></div>
+      </div>
+      <div class="canvas-bottom"><span id="mode-help">点选画面里的元素，按住拖动；方向键可微调。</span><span id="zoom-value">—</span></div>
+    </section>
+    <aside class="inspector" aria-label="排版设置">
+      <div class="draft-note"><span class="draft-dot"></span><div><b>本机草稿</b><p>调整只保存在这个浏览器，<br>不会改变客户看到的网站。</p></div></div>
+      <div id="notice" role="status" aria-live="polite">正在载入首页…</div>
+      <div class="selector-area">
+        <label for="element-select">选择要调整的内容</label>
+        <select id="element-select" aria-label="选择页面元素"></select>
+        <button class="quiet locate" id="locate">定位到画面 ↗</button>
+      </div>
+      <div class="selection-heading"><span id="selection-group">首页</span><h1 id="selection-name">全身人物</h1></div>
+      <form id="properties" autocomplete="off">
+        <fieldset><legend>位置 <small>px · 相对原位置</small></legend><div class="field-grid"><label>左右 <input data-field="x" type="number" step="1" placeholder="0"></label><label>上下 <input data-field="y" type="number" step="1" placeholder="0"></label></div><p class="field-hint">正数向右、向下。拖动不会挤开旁边的内容。</p></fieldset>
+        <fieldset id="size-fields"><legend>大小</legend><div class="field-grid"><label data-control="width">宽度 <small>px</small><input data-field="width" type="number" step="1" placeholder="原宽度"></label><label data-control="fontSize">字号 <small>px</small><input data-field="fontSize" type="number" step="1" placeholder="原字号"></label><label data-control="scale">整体大小 <small>%</small><input data-field="scale" type="number" step="1" placeholder="100"></label></div></fieldset>
+        <fieldset><legend>与上下内容的距离 <small>px</small></legend><div class="field-grid"><label>上方距离<input data-field="marginTop" type="number" step="1" placeholder="原间距"></label><label>下方距离<input data-field="marginBottom" type="number" step="1" placeholder="原间距"></label></div></fieldset>
+        <fieldset id="padding-fields"><legend>区块内部留白 <small>px</small></legend><div class="field-grid"><label>顶部留白<input data-field="paddingTop" type="number" step="1" placeholder="原留白"></label><label>底部留白<input data-field="paddingBottom" type="number" step="1" placeholder="原留白"></label></div></fieldset>
+        <p class="field-hint">清空数值即可恢复这一项的原样式。电脑、手机分开调整。</p>
+      </form>
+      <button id="reset-element" class="reset-element">恢复这个元素</button>
+      <section class="files-area"><h2>保存与交接</h2><p id="save-status">还没有保存本机草稿</p><div class="file-actions"><button id="export">导出布局</button><button id="import">导入布局</button><input id="import-file" type="file" accept="application/json,.json" hidden></div><p>满意后导出文件，发给 Codex，就能把这份排版更新到正式网站。</p><button id="reset-all" class="quiet">恢复电脑和手机的全部布局</button></section>
+    </aside>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">恢复全部布局？</h2><p>电脑和手机都会回到网站原来的排版。恢复后仍可撤销；保存前不会覆盖本机已存草稿。</p><div class="dialog-actions"><button id="cancel-reset">取消</button><button id="confirm-reset" class="primary">恢复全部</button></div></dialog>
+  <noscript>这个排版编辑器需要启用 JavaScript。</noscript>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* The illustrated joints act inside the editable, stationary outer frame. */
+.home-page .character-theater .business-route{min-height:0}
+.home-page .character-theater .portrait-stage{width:100%;max-width:none;height:auto;aspect-ratio:480 / 330;margin:0}
+.home-page .character-theater .portrait-stage::after{display:none}
+.home-page .character-art{position:absolute;inset:0;width:100%;height:100%}
+.home-page .character-scene{display:block;width:100%;height:100%;overflow:visible}
+.home-page .character-scene path{stroke:#252323;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.home-page .character-scene .scene-ground{stroke:#a99cae;stroke-width:1;stroke-dasharray:2 6}
+.home-page .character-fallback{mix-blend-mode:multiply}
+.home-page .character-art:not(.is-rigged) .character-rig,.home-page .character-art:not(.is-rigged) .character-hands{display:none}
+.home-page .character-art.is-rigged .character-fallback{display:none}
+.home-page .character-body,.home-page .character-head,.home-page [data-part]{transform-box:view-box}
+.home-page .character-scene image{pointer-events:none}
+.home-page .character-scene text{fill:#2d2731;stroke:none;font-family:var(--home-display);font-size:20px;text-anchor:middle}
+.home-page .character-scene .question-mark{font-family:Georgia,serif;font-size:70px;fill:#7657a3}
+.home-page .character-scene .idea-block>path:first-child,.home-page .character-scene .product-box>path:first-child,.home-page .character-scene .content-page>path:first-child,.home-page .character-scene .question-bubble>path:first-child,.home-page .character-scene .next-card>path:first-child,.home-page .character-scene .delivery-box>path:first-child{fill:#fdfbf7}
+.home-page .character-scene .accent-line,.home-page .character-scene .scene-effort path{stroke:#da7939}
+.home-page .character-scene .orange-fill{fill:#f1a269}
+.home-page .character-scene .flight-trail{stroke:#da7939;stroke-dasharray:3 7;opacity:.45}
+.home-page .character-theater .route-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:5px;border-top:1px solid #ded5e6}
+.home-page .character-theater .route-node{position:relative;inset:auto;min-width:0;min-height:72px;padding:10px 0 8px;text-align:left}
+.home-page .character-theater .route-node::before,.home-page .character-theater .route-node::after{display:none}
+.home-page .character-theater .route-node b{font-size:17px;line-height:1.4}
+.home-page .character-theater .route-node small{font-size:9px;white-space:normal;line-height:1.7}
+.home-page .character-theater .route-number{font-size:10px;margin-bottom:6px}
+.home-page .character-theater .route-node[aria-pressed=true]{box-shadow:inset 0 2px var(--purple)}
+.home-page .character-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;font-size:11px;color:#806e8d}
+.home-page .character-toolbar[hidden]{display:none}
+.home-page .character-toolbar button{font:inherit;color:#756084;background:none;border:0;padding:10px 0;cursor:pointer;white-space:nowrap}
+.home-page .character-toolbar button:hover{color:var(--purple)}
+.home-page .character-toolbar button:focus-visible{outline:1px solid var(--purple);outline-offset:3px}
+.home-page .character-caption{text-align:center;font-size:12px;color:#7a644e}
+.home-page .character-theater .route-details{margin-top:0;min-height:107px}
+@media(max-width:1100px){.home-page .character-theater .route-controls{gap:8px}.home-page .character-theater .route-node b{font-size:15px}.home-page .character-caption{font-size:11px}}
+@media(max-width:760px){.home-page .home-cover .character-theater{max-width:440px}.home-page .character-theater .route-controls{gap:8px}.home-page .character-theater .route-node b{font-size:16px}.home-page .character-theater .route-node small{font-size:9px}.home-page .character-toolbar{font-size:11px}.home-page .character-caption{font-size:11px}}
+@media(max-width:380px){.home-page .character-theater .route-node b{font-size:15px}.home-page .character-theater .route-controls{gap:5px}}
+@media(prefers-reduced-motion:reduce){.home-page .character-pause{display:none}}
